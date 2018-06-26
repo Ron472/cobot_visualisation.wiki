@@ -10,24 +10,36 @@
 ![Node communication](https://github.com/Ron472/cobot_visualisation/blob/master/images/node_communication.jpg)
 
 ## distance_node
-Calculates distance between objects and the robot.
+Calculates distance between objects and the robot. And decid
+The following subjects are documented in the [report](https://github.com/Ron472/cobot_visualisation/blob/master/Visualisation%20package%20report.pdf):
 - Receiving object data from sensor system
 - Get robot position via tf
 - Distance calculation
+- Sending a stop signal
 - Sending data
 
 ## visualisation_node
+Visualizes detected objects and adds them to the planning scene of the path planner. The distance between the closest object and the robot is also visualized.
+The following subjects are documented in the [report](https://github.com/Ron472/cobot_visualisation/blob/master/Visualisation%20package%20report.pdf):
 - Receiving visualisation data from distance_node
 - Adding workcell to planning scene
 - Adding objects to planning scene
 - Visualize distance between closest object and robot
-- Color restrictions
-- Switch between workcell and arena
+
+**Color restrictions**<br/>
+Moveit_visual_tools doesn't use RGB(0-255) colors. It's using the [standard colors](https://github.com/PickNikRobotics/rviz_visual_tools#available-colors) from Rviz visual tools.
+The visualisation node uses a [function](https://github.com/Ron472/cobot_visualisation/blob/fd960a5a3e41ebe0802dd8678e0e3981bbcf7e53/cobot_visualisation/src/visualisation_node.cpp#L283) to convert a color expressed with RGB values to the standard colors.<br/>
+The first step is to distinguish colors from grey scales. A grey scale color is detected when all red green and blue values are equal. The RGB color will now be converted to a HSV color. H(0-360) S(0-255) V(0-255). The supported colors in the visualisation can be seen in this table:<br/>
+![Supported colors](https://github.com/Ron472/cobot_visualisation/blob/master/images/Supported%20colors.jpg)
+
+
+
+**Switch between workcell and arena**
 
 ## object_publisher_node (debug)
 Publishes objects to the distance_node
 - Calculate objects position
-- Give objects a color
+- Gives objects a color (RGB)
 - Send object data to distance_node
 
 ## latency_analyser_node (debug)
