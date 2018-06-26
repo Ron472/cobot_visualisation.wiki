@@ -1,0 +1,12 @@
+# Nodes
+[distance_node](av)
+
+
+# distance_node
+Calculates distance between objects and the robot.
+# visualisation_node
+Adds objects and workcell to the planning scene of MoveIt.
+# object_publisher_node (debug)
+Publishes objects to the distance_node
+# latency_analyser_node (debug)
+Publishes objects to the distance_node and measures the time between sending an object and receiving a stop signal.
