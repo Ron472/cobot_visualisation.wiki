@@ -1,12 +1,15 @@
 # Nodes
-[distance_node](#distance_node)
+[distance_node](#distance_node)<br/>
+[visualisation_node](#visualisation_node)<br/>
+[object_publisher_node (debug)](#object_publisher_node-debug)<br/>
+[latency_analyser_node (debug)](#latency_analyser_node-debug)<br/>
 
 
-# distance_node
+## distance_node
 Calculates distance between objects and the robot.
-# visualisation_node
+## visualisation_node
 Adds objects and workcell to the planning scene of MoveIt.
-# object_publisher_node (debug)
+## object_publisher_node (debug)
 Publishes objects to the distance_node
-# latency_analyser_node (debug)
+## latency_analyser_node (debug)
 Publishes objects to the distance_node and measures the time between sending an object and receiving a stop signal.
