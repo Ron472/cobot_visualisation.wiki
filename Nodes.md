@@ -22,6 +22,7 @@ Calculates distance between objects and the robot.
 - Adding objects to planning scene
 - Visualize distance between closest object and robot
 - Color restrictions
+- Switch between workcell and arena
 
 ## object_publisher_node (debug)
 Publishes objects to the distance_node
