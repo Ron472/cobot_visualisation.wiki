@@ -11,9 +11,26 @@
 
 ## distance_node
 Calculates distance between objects and the robot.
+- Receiving object data from sensor system
+- Get robot position via tf
+- Distance calculation
+- Sending data
+
 ## visualisation_node
-Adds objects and workcell to the planning scene of MoveIt.
+- Receiving visualisation data from distance_node
+- Adding workcell to planning scene
+- Adding objects to planning scene
+- Visualize distance between closest object and robot
+- Color restrictions
+
 ## object_publisher_node (debug)
 Publishes objects to the distance_node
+- Calculate objects position
+- Give objects a color
+- Send object data to distance_node
+
 ## latency_analyser_node (debug)
 Publishes objects to the distance_node and measures the time between sending an object and receiving a stop signal.
+- Publish object in and out of safety range to the distance_node
+- Receive a stop signal from distance_node
+- Timing the delay
