@@ -1,9 +1,13 @@
 # Nodes
-[distance_node](#distance_node)<br/>
-[visualisation_node](#visualisation_node)<br/>
-[object_publisher_node (debug)](#object_publisher_node-debug)<br/>
-[latency_analyser_node (debug)](#latency_analyser_node-debug)<br/>
+**Nodes contained by the cobot_visualisation package:**<br/>
+- [distance_node](#distance_node)
+- [visualisation_node](#visualisation_node)
+- [object_publisher_node (debug)](#object_publisher_node-debug)
+- [latency_analyser_node (debug)](#latency_analyser_node-debug)
 
+**Node communication:**
+
+![Node communication](https://github.com/Ron472/cobot_visualisation/blob/master/images/node_communication.jpg)
 
 ## distance_node
 Calculates distance between objects and the robot.
