@@ -4,8 +4,8 @@
     - [Color restrictions](#color-restrictions)
     - [Use the workcell as a static world (default)](#use-the-workcell-as-a-static-world-default)
     - [Use the arena as a static world](#use-the-arena-as-a-static-world)
-- [object_publisher_node (debug)](#object_publisher_node-debug)
-- [latency_analyser_node (debug)](#latency_analyser_node-debug)
+- [object_publisher_node (for debugging)](#object_publisher_node-debug)
+- [latency_analyser_node (for debugging)](#latency_analyser_node-debug)
 
 **Node communication:**
 
