@@ -1,4 +1,3 @@
-# Nodes
 **Nodes contained by the cobot_visualisation package:**<br/>
 - [distance_node](#distance_node)
 - [visualisation_node](#visualisation_node)
