@@ -32,18 +32,42 @@ The visualisation node uses a [function](https://github.com/Ron472/cobot_visuali
 The first step is to distinguish colors from grey scales. A grey scale color is detected when all red green and blue values are equal. The RGB color will now be converted to a HSV color. H(0-360) S(0-255) V(0-255). The supported colors in the visualisation can be seen in this table:<br/>
 ![Supported colors](https://github.com/Ron472/cobot_visualisation/blob/master/images/Supported%20colors.jpg)
 
+**Use the workcell as a static world (default)**<br/>
+The current workcell object is a placeholder for testing path planning.<br/>
+![Workcell](https://github.com/Ron472/cobot_visualisation/blob/master/images/workcell.png)<br/>
+To use the workcell change [lines 115 and 116](https://github.com/Ron472/cobot_visualisation/blob/a4e5c2f2ebc14642bb0de7deb0a5f5dcb8056ab3/cobot_visualisation/src/visualisation_node.cpp#L115-L116) to:
+```
+//publishCollisionArena();
+publishCollisionWorkcell();
+```
+and [lines 332 and 333](https://github.com/Ron472/cobot_visualisation/blob/a4e5c2f2ebc14642bb0de7deb0a5f5dcb8056ab3/cobot_visualisation/src/visualisation_node.cpp#L332-L333) of the visualisation source code to:
+```
+vis.publishCollisionWorkcell();
+//vis.publishCollisionArena();
+```
 
+**Use the arena as a static world**<br/>
+The arena has been used with the real UR5 to prevent MoveIt from planning through the table and moving to far side to side.<br/>
+![Arena](https://github.com/Ron472/cobot_visualisation/blob/master/images/arena.png)<br/>
+To use the arena change [lines 115 and 116](https://github.com/Ron472/cobot_visualisation/blob/a4e5c2f2ebc14642bb0de7deb0a5f5dcb8056ab3/cobot_visualisation/src/visualisation_node.cpp#L115-L116) to:
+```
+publishCollisionArena();
+//publishCollisionWorkcell();
+```
+and [lines 332 and 333](https://github.com/Ron472/cobot_visualisation/blob/a4e5c2f2ebc14642bb0de7deb0a5f5dcb8056ab3/cobot_visualisation/src/visualisation_node.cpp#L332-L333) of the visualisation source code to:
+```
+//vis.publishCollisionWorkcell();
+vis.publishCollisionArena();
+```
 
-**Switch between workcell and arena**
-
-## object_publisher_node (debug)
-Publishes objects to the distance_node
+## object_publisher_node (for debugging)
+Publishes objects to the distance_node for testing the distance and visualisation nodes when no object detection system is available.
 - Calculate objects position
 - Gives objects a color (RGB)
 - Send object data to distance_node
 
-## latency_analyser_node (debug)
-Publishes objects to the distance_node and measures the time between sending an object and receiving a stop signal.
+## latency_analyser_node (for debugging)
+Publishes objects to the distance_node and measures the time between sending an object and receiving a stop signal. This node might be useful for optimising the speed of the distance node.
 - Publish object in and out of safety range to the distance_node
 - Receive a stop signal from distance_node
-- Timing the delay
+- Measuring the time delay
